@@ -8,13 +8,10 @@
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#07141a}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
-#pick{position:fixed;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(26px + env(safe-area-inset-bottom,0px));white-space:nowrap;padding:12px 22px;border:1px solid #d9b56c88;border-radius:99px;color:#f3dfb0;font:16px Tahoma,sans-serif;cursor:pointer}
-#pick[hidden]{display:none}#pick input{position:absolute;opacity:0;width:1px;height:1px}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="معايدة رأس السنة لصبا"></canvas>
-<label id="pick"><span>♪ أضف أغنية Last Christmas</span><input id="file" type="file" accept="audio/*,.mp3,.m4a"></label>
 <audio id="a" loop preload="auto" playsinline></audio>
 <script>
 "use strict";
@@ -23,8 +20,6 @@ const cv=document.getElementById('c'),g=cv.getContext('2d'),au=document.getEleme
 au.addEventListener('error',()=>au.muted=true);
 au.src=new URLSearchParams(location.search).get('song')||'last-christmas.mp3';
 
-const pickBox=document.getElementById('pick');
-document.getElementById('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;au.muted=false;au.src=URL.createObjectURL(f);pickBox.querySelector('span').textContent='✓ الأغنية جاهزة'});
 const FONT='"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif';
 const COLORS=['#f3dfb0','#f2a7b0','#fff8ee','#a9d8cf','#d9b56c'];
 const CORE=['صباوي','صبصب','حبيبتي','روحي','بنتي','عشقي','دنيتي','عيوني','ضحكتي','سندي','بيتي','أماني','نور عيني','راحة بالي','احبج','اموت عليج'];
@@ -150,7 +145,6 @@ function intro(){
 function ring(){const S=Math.min(W*.94,H*.62,620),p=[];
   for(let i=0;i<230;i++){const q=i/230*6.2832;p.push([W/2+S/36*16*Math.sin(q)**3,H*.42-S/36*(13*Math.cos(q)-5*Math.cos(2*q)-2*Math.cos(3*q)-Math.cos(4*q))])}aim(p)}
 function enter(){
-  pickBox.hidden=STAGES[stage][0]!=='intro';
   const k=STAGES[stage][0];age=0;sparks=[];
   words.forEach(p=>{p.ta=0;p.drift=12});dots.forEach(p=>p.ta=0);
   let used=0;
